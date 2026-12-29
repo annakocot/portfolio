@@ -6,14 +6,16 @@ import { Experience } from './components/Experience'
 import { Technologies } from './components/Technologies'
 import { Contact } from './components/Contact'
 import { Navbar } from './components/Navbar'
+import { MobilePortfolio } from './components/MobilePortfolio'
 import { cards } from './components/cards'
 import './App.css'
 
+const scrollStageHeight = () => window.innerHeight * 1.6
 const getScrollStage = () => Math.min(cards.length,
-  Math.max(0, Math.ceil(window.scrollY / window.innerHeight)))
+  Math.max(0, Math.ceil(window.scrollY / scrollStageHeight())))
 const getScrollProgress = () => {
   const stage = getScrollStage()
-  return stage === 0 ? 0 : (window.scrollY / window.innerHeight) - stage + 1
+  return stage === 0 ? 0 : (window.scrollY / scrollStageHeight()) - stage + 1
 }
 
 function App() {
@@ -28,6 +30,7 @@ function App() {
     return stage === 0 ? null : stage - 1
   })
   const isScrolled = scrollStage > 0
+  const isContactStage = selectedCard === cards.length - 1
   useEffect(() => {
     const timings = [5800, 7900, 10300, 12700, 14800, 16800, 18300, 19500]
     const timers = timings.map((delay, index) => window.setTimeout(() => setIntroPhase((phase) => Math.max(phase, index + 1)), delay))
@@ -35,7 +38,7 @@ function App() {
   }, [])
   const scrollToCard = (index: number) => {
     window.scrollTo({
-      top: (index + 1) * window.innerHeight,
+      top: (index + .5) * scrollStageHeight(),
       behavior: isMobile || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
@@ -78,8 +81,10 @@ function App() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [selectedCard, isScrolled, scrollStage])
 
+  if (isMobile) return <MobilePortfolio introPhase={introPhase} />
+
   return (
-    <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${introPhase < 5 ? ' is-introducing' : ''}${introPhase < 7 ? ' is-header-introducing' : ''}${introPhase < 8 ? ' is-role-pending' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .65) / .35)) } as CSSProperties}>
+    <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${introPhase < 5 ? ' is-introducing' : ''}${introPhase < 7 ? ' is-header-introducing' : ''}${introPhase < 8 ? ' is-role-pending' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .28) / .12, isContactStage ? 1 : (.78 - scrollProgress) / .12)) } as CSSProperties}>
       <Home heading={selectedCard === null ? 'Pick a card' : ''} typing={introPhase >= 5 && !isScrolled && selectedCard === null} roleTyping={introPhase >= 8 && !isScrolled} />
       <div className={`intro-scene intro-phase-${introPhase}`} aria-hidden="true">
         <div className="intro-deck">
@@ -87,11 +92,11 @@ function App() {
           <div className="intro-card intro-anna"><span className="intro-anna-flip"><span className="intro-anna-back" /><span className="intro-anna-inner" /></span></div>
         </div>
       </div>
-      <AboutMe visible={selectedCard === 0 && scrollProgress > .65} />
-      <Projects visible={selectedCard === 1 && scrollProgress > .65} />
-      <Experience visible={selectedCard === 2 && scrollProgress > .65} />
-      <Technologies visible={selectedCard === 3 && scrollProgress > .65} />
-      <Contact visible={selectedCard === 4 && scrollProgress > .65} />
+      <AboutMe visible={selectedCard === 0 && scrollProgress > .28 && scrollProgress < .78} />
+      <Projects visible={selectedCard === 1 && scrollProgress > .28 && scrollProgress < .78} />
+      <Experience visible={selectedCard === 2 && scrollProgress > .28 && scrollProgress < .78} />
+      <Technologies visible={selectedCard === 3 && scrollProgress > .28 && scrollProgress < .78} />
+      <Contact visible={isContactStage && scrollProgress > .28} />
       <Navbar selectedCard={selectedCard} scrollProgress={scrollProgress} isMobile={isMobile} isScrolled={isScrolled} mobileCard={mobileCard} onMobileCardChange={setMobileCard} onCardSelect={scrollToCard} />
     </main>
   )
