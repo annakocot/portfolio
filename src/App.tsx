@@ -8,6 +8,8 @@ import { Contact } from './components/Contact'
 import { Navbar } from './components/Navbar'
 import { MobilePortfolio } from './components/MobilePortfolio'
 import { cards } from './components/cards'
+import cardBackImage from './assets/rewers.png'
+import annaFrontImage from './assets/star.png'
 import './App.css'
 
 const scrollStageHeight = () => window.innerHeight * 1.6
@@ -21,6 +23,7 @@ const getScrollProgress = () => {
 function App() {
   const [introPhase, setIntroPhase] = useState(() =>
     getScrollStage() > 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 8 : 0)
+  const [introReady, setIntroReady] = useState(false)
   const [scrollStage, setScrollStage] = useState(getScrollStage)
   const [scrollProgress, setScrollProgress] = useState(getScrollProgress)
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 600px)').matches)
@@ -32,10 +35,29 @@ function App() {
   const isScrolled = scrollStage > 0
   const isContactStage = selectedCard === cards.length - 1
   useEffect(() => {
+    if (introPhase !== 0 || introReady) return
+    let cancelled = false
+    let pauseTimer = 0
+    const images = [cardBackImage, annaFrontImage, ...cards.map((card) => card.image)]
+    Promise.all(images.map((src) => {
+      const image = new Image()
+      image.src = src
+      return image.decode().catch(() => undefined)
+    })).then(() => {
+      if (!cancelled) pauseTimer = window.setTimeout(() => setIntroReady(true), 2000)
+    })
+    return () => {
+      cancelled = true
+      window.clearTimeout(pauseTimer)
+    }
+  }, [introPhase, introReady])
+
+  useEffect(() => {
+    if (!introReady) return
     const timings = [5800, 7900, 10300, 12700, 14800, 16800, 18300, 19500]
     const timers = timings.map((delay, index) => window.setTimeout(() => setIntroPhase((phase) => Math.max(phase, index + 1)), delay))
     return () => timers.forEach(window.clearTimeout)
-  }, [])
+  }, [introReady])
   const scrollToCard = (index: number) => {
     window.scrollTo({
       top: (index + .5) * scrollStageHeight(),
@@ -81,12 +103,12 @@ function App() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [selectedCard, isScrolled, scrollStage])
 
-  if (isMobile) return <MobilePortfolio introPhase={introPhase} />
+  if (isMobile) return <MobilePortfolio introPhase={introPhase} introReady={introReady} />
 
   return (
     <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${introPhase < 5 ? ' is-introducing' : ''}${introPhase < 7 ? ' is-header-introducing' : ''}${introPhase < 8 ? ' is-role-pending' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .28) / .12, isContactStage ? 1 : (.78 - scrollProgress) / .12)) } as CSSProperties}>
       <Home heading={selectedCard === null ? 'Pick a card' : ''} typing={introPhase >= 5 && !isScrolled && selectedCard === null} roleTyping={introPhase >= 8 && !isScrolled} />
-      <div className={`intro-scene intro-phase-${introPhase}`} aria-hidden="true">
+      <div className={`intro-scene ${introPhase === 0 && !introReady ? 'intro-pending' : `intro-phase-${introPhase}`}`} aria-hidden="true">
         <div className="intro-deck">
           {cards.map((card, index) => <div className="intro-card" key={card.label} style={{ '--intro-index': index } as CSSProperties}><span className="intro-card-back" /></div>)}
           <div className="intro-card intro-anna"><span className="intro-anna-flip"><span className="intro-anna-back" /><span className="intro-anna-inner" /></span></div>

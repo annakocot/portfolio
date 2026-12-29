@@ -66,6 +66,7 @@ h1 {
 .intro-deck { position: relative; width: min(452px, 70vw, 60svh); aspect-ratio: 2 / 3; transform: translateY(3svh); }
 .intro-card { position: absolute; inset: 0; border-radius: 12px; transform: translateX(0) rotate(0); transition: transform 1950ms cubic-bezier(.2,.8,.2,1), opacity 1200ms ease; }
 .intro-card-back { position: absolute; inset: 0; border-radius: 12px; background: url('./assets/rewers.png') center / cover; }
+.intro-pending .intro-anna { opacity: 0; }
 .intro-phase-0 .intro-card:not(.intro-anna) {
   animation: intro-shuffle-deal 4.65s cubic-bezier(.65, 0, .35, 1) 2 both,
     intro-shuffle-layer 4.65s linear 2 both;

@@ -11,7 +11,7 @@ const wrapIndex = (index: number) => (index + cards.length) % cards.length
 const cardOffset = (index: number, active: number) =>
   ((index - active + cards.length + Math.floor(cards.length / 2)) % cards.length) - Math.floor(cards.length / 2)
 
-export function MobilePortfolio({ introPhase }: { introPhase: number }) {
+export function MobilePortfolio({ introPhase, introReady }: { introPhase: number; introReady: boolean }) {
   const [menuOpen, setMenuOpen] = useState(() => window.scrollY < 10)
   const [hasEnteredSection, setHasEnteredSection] = useState(() => window.scrollY >= 10)
   const [activeCard, setActiveCard] = useState(0)
@@ -45,7 +45,7 @@ export function MobilePortfolio({ introPhase }: { introPhase: number }) {
 
   return <main className={`mobile-portfolio-page${introPhase < 6 ? ' is-introducing' : ''}`} aria-label="Anna Kocot portfolio">
     <header className="mobile-page-header"><h1>Anna Kocot</h1><p>Software Engineer</p></header>
-    {introPhase < 8 && <div className={`intro-scene intro-phase-${introPhase}`} aria-hidden="true">
+    {introPhase < 8 && <div className={`intro-scene ${introPhase === 0 && !introReady ? 'intro-pending' : `intro-phase-${introPhase}`}`} aria-hidden="true">
       <div className="intro-deck">
         {cards.map((card, index) => <div className="intro-card" key={card.label} style={{ '--intro-index': index } as CSSProperties}><span className="intro-card-back" /></div>)}
         <div className="intro-card intro-anna"><span className="intro-anna-flip"><span className="intro-anna-back" /><span className="intro-anna-inner" /></span></div>
