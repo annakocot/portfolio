@@ -1,0 +1,188 @@
+.intro-scene { 
+  position: fixed; 
+  z-index: 4; 
+  inset: 0; 
+  display: grid; 
+  place-items: center; 
+  overflow: hidden; 
+  pointer-events: none; 
+  perspective: 1200px; 
+  transition: opacity 1200ms ease; 
+}
+
+.portfolio-page.is-scrolled .intro-scene { 
+  opacity: 0; 
+}
+
+.intro-deck { 
+  position: relative; 
+  width: min(452px, 70vw, 60svh); 
+  aspect-ratio: 2 / 3; 
+  transform: translateY(3svh); 
+}
+
+.intro-card { 
+  position: absolute; 
+  inset: 0; 
+  border-radius: 20px; 
+  transform: translateX(0) rotate(0); 
+  transition: transform 1950ms cubic-bezier(.2,.8,.2,1), opacity 1200ms ease; 
+}
+
+.intro-card-back { 
+  position: absolute; 
+  inset: 0; 
+  border-radius: 20px; 
+  background: url('../assets/rewers.png') center / cover; 
+}
+
+.intro-pending .intro-anna { 
+  opacity: 0; 
+}
+
+.intro-phase-0 .intro-card:not(.intro-anna) {
+  animation: intro-shuffle-deal 4.65s cubic-bezier(.65, 0, .35, 1) 1 both,
+    intro-shuffle-layer 4.65s linear 1 both;
+  animation-delay: calc(var(--intro-index) * 240ms);
+}
+
+.intro-phase-0 .intro-anna { 
+  opacity: 0; 
+}
+
+@keyframes intro-shuffle-deal {
+  0%, 20% { 
+    transform: none; 
+    filter: brightness(1); 
+  }
+
+  27% { 
+    transform: translate(78%, -8%) rotate(10deg);
+    filter: brightness(1); 
+  }
+
+  33.33%, 53.33% { 
+    transform: translateY(-18%) scale(.84); 
+    filter: brightness(.78); 
+  }
+
+  66.67%, 86.67% { 
+    transform: translateY(-9%) scale(.92); 
+    filter: brightness(.89); 
+  }
+  100% {
+     transform: none;
+      filter: brightness(1); 
+    }
+}
+
+@keyframes intro-shuffle-layer {
+  0%, 27% {
+    z-index: 3; 
+    }
+  27.5%, 100% {
+    z-index: 1; 
+  }
+}
+
+.intro-phase-1 .intro-card:not(.intro-anna), 
+.intro-phase-2 .intro-card:not(.intro-anna), 
+.intro-phase-3 .intro-card:not(.intro-anna) { 
+  transform: translateX(calc(var(--intro-index) * 2px)) translateY(calc(var(--intro-index) * -2px)) rotate(0); 
+}
+
+.intro-scene:not(.intro-phase-0):not(.intro-pending) .intro-card:not(.intro-anna) {
+  transform-origin: 50% 125%;
+}
+
+.intro-anna { 
+  z-index: 6; 
+  display: grid; 
+  place-items: center; 
+}
+
+.intro-anna-flip {
+  position: absolute; 
+  inset: 0; 
+}
+
+.intro-anna-back { 
+  position: absolute; 
+  inset: 0; 
+  border-radius: 20px; 
+  background: url('../assets/rewers.png') center / cover; 
+}
+
+.intro-anna-inner { 
+  position: absolute; 
+  inset: 0; 
+  border-radius: 20px; 
+  background: url('../assets/star.png') center / cover; 
+}
+
+.intro-phase-0 .intro-anna-inner,
+.intro-phase-1 .intro-anna-inner { 
+  opacity: 0;
+}
+.intro-phase-2 .intro-anna-flip { 
+  animation: intro-anna-flip 1950ms ease-in-out both; 
+}
+
+.intro-phase-2 .intro-anna-inner { 
+  animation: intro-anna-front 1950ms linear both; 
+}
+
+@keyframes intro-anna-flip { 
+  0% { 
+    transform: scaleX(1); 
+  } 
+  50% { 
+    transform: scaleX(.02);
+  } 
+  100% { 
+    transform: scaleX(1); 
+  }
+}
+
+@keyframes intro-anna-front { 
+  0%, 49.9% { 
+    opacity: 0; 
+  } 
+  50%, 100% {
+    opacity: 1; 
+  } 
+}
+
+.intro-phase-3 .intro-anna, 
+.intro-phase-4 .intro-anna, 
+.intro-phase-5 .intro-anna, 
+.intro-phase-6 .intro-anna, 
+.intro-phase-7 .intro-anna, 
+.intro-phase-8 .intro-anna {
+  transform: translate(calc(-50vw + 56px + 25%), calc(-53svh + 48px + 25%)) scale(.5); 
+}
+
+.intro-phase-4 .intro-anna, 
+.intro-phase-5 .intro-anna, 
+.intro-phase-6 .intro-anna, 
+.intro-phase-7 .intro-anna, 
+.intro-phase-8 .intro-anna { 
+  opacity: 0;
+}
+
+.intro-phase-4 .intro-card:not(.intro-anna) { 
+  transform: translateX(calc((var(--intro-index) - 2) * 14vw)) translateY(18px) rotate(calc((var(--intro-index) - 2) * 13deg)); 
+}
+
+.intro-phase-5 .intro-card:not(.intro-anna), 
+.intro-phase-6 .intro-card:not(.intro-anna), 
+.intro-phase-7 .intro-card:not(.intro-anna), 
+.intro-phase-8 .intro-card:not(.intro-anna) {
+  transform: translateX(calc((var(--intro-index) - 2) * 14vw)) translateY(calc(47svh - 24px - min(452px, 60svh) * .75)) rotate(calc((var(--intro-index) - 2) * 13deg));
+}
+
+.intro-phase-6 .intro-card:not(.intro-anna), 
+.intro-phase-7 .intro-card:not(.intro-anna), 
+.intro-phase-8 .intro-card:not(.intro-anna) { 
+  opacity: 0; 
+}

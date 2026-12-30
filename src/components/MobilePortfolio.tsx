@@ -43,7 +43,7 @@ export function MobilePortfolio({ introPhase, introReady }: { introPhase: number
     setMenuOpen((open) => !open)
   }
 
-  return <main className={`mobile-portfolio-page${introPhase < 6 ? ' is-introducing' : ''}`} aria-label="Anna Kocot portfolio">
+  return <main className={`mobile-portfolio-page${introPhase < 6 ? ' is-introducing' : ''}${introPhase < 4 ? ' is-header-introducing' : ''}`} aria-label="Anna Kocot portfolio">
     <header className="mobile-page-header"><h1>Anna Kocot</h1><p>Software Engineer</p></header>
     {introPhase < 8 && <div className={`intro-scene ${introPhase === 0 && !introReady ? 'intro-pending' : `intro-phase-${introPhase}`}`} aria-hidden="true">
       <div className="intro-deck">

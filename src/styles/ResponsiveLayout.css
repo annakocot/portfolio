@@ -1,0 +1,57 @@
+@media (min-width: 601px) and (max-width: 1050px) {
+  .portfolio-page.is-scrolled .about-section,
+  .portfolio-page.is-scrolled .about-section { left: 15vw; right: 6vw; }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:hover,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:focus-visible {
+    transform: translateX(calc(-50% + 136px - 50vw)) translateY(381px) rotate(0deg);
+  }
+  .projects-section {
+    display: flex; 
+    flex-direction: column;
+  }
+
+  .experience-section { 
+    display: flex;
+    flex-direction: column; 
+  }
+  .portfolio-page.is-scrolled .pick-card-heading {
+    top: calc(100svh - 120px);
+    left: 56px;
+    transform: translateY(-50%);
+    max-width: calc(100vw - 112px);
+    text-align: left;
+    font-size: clamp(32px, 5vw, 56px);
+  }
+  .tarot-hand.has-selection .tarot-card:not(.is-selected) {
+    transform: translateX(calc(-50% + 24vw + var(--stack-index) * 12px)) translateY(calc(10px + var(--stack-index) * 9px)) rotate(5deg);
+  }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card:not(.is-selected) {
+    transform: translateX(calc(-50% + var(--stack-index) * clamp(45px, 6vw, 90px))) translateY(calc(328px - var(--stack-index) * 8px)) rotate(calc(-12deg + var(--stack-index) * 8deg));
+  }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection:has(.tarot-card:not(.is-selected):is(:hover, :focus-visible)) .tarot-card:not(.is-selected):is(:hover, :focus-visible) {
+    transform: translateX(calc(-50% + var(--stack-index) * clamp(45px, 6vw, 90px))) translateY(calc(-30px - var(--stack-index) * 10px)) rotate(0deg);
+  }
+}
+.portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child,
+.portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child:hover,
+.portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child:focus-visible {
+  width: min(30vw, 34svh);
+  transform: translateX(calc(-50% - 25vw + min(500px, 50vw - min(15vw, 17svh) - 50px) + 50px + min(15vw, 17svh))) translateY(calc(200px - 70svh + min(45vw, 51svh))) rotate(0deg);
+}
+.portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:not(:first-child),
+.portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:not(:first-child):hover,
+.portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:not(:first-child):focus-visible {
+  width: min(226px, 30svh);
+  transform: translateX(-50%) translateY(calc(200px - 92svh + min(339px, 45svh))) rotate(0deg);
+}
+@media (min-width: 601px) and (max-width: 1050px) {
+  .portfolio-page.is-scrolled .about-section {
+    max-width: min(500px, calc(85vw - min(30vw, 34svh) - 100px));
+  }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child:hover,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child:focus-visible {
+    transform: translateX(calc(-50% - 35vw + min(500px, 85vw - min(30vw, 34svh) - 100px) + 50px + min(15vw, 17svh))) translateY(calc(200px - 70svh + min(45vw, 51svh))) rotate(0deg);
+  }
+}

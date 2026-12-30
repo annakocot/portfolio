@@ -1,0 +1,13 @@
+/* Project cards echo the double frame and celestial details of the tarot hand. */
+.project-card, .mobile-project, .experience-card, .mobile-experience-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #000;
+  border-radius: 12px;
+  background: #cfb997;;
+  color: #000;
+  box-shadow: 0 12px 30px #00051255, inset 0 0 22px #dce8ff0a;
+}
+.project-card { min-height: 240px; }

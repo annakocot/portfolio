@@ -20,6 +20,15 @@ body {
   min-width: 320px; 
 }
 
+html {
+  scrollbar-gutter: auto;
+  scrollbar-color: #798eb4 transparent;
+}
+
+html::-webkit-scrollbar { width: 8px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: #798eb4; border-radius: 8px; }
+
 ::selection { 
   background: #798eb440; 
 }

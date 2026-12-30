@@ -59,10 +59,15 @@ export function Navbar({ selectedCard, scrollProgress, isMobile, isScrolled, mob
     }
     const startWidth = Math.min(226, vh * .3)
     const middleWidth = Math.min(452, vh * .6)
-    const endWidth = index === 0 ? Math.min(vw * .3, vh * .34) : middleWidth / 2
+    const endWidth = index === 0 ? Math.min(vw * .3, vh * .34) : index === 1 || index === 2 ? Math.min(170, vh * .23) : middleWidth / 2
     const startX = vw / 2 + stackIndex * Math.min(90, Math.max(45, vw * .06))
-    const startY = vh - 200 + 328 - stackIndex * 8 - startWidth * .75
-    const endX = index === 0 ? vw * (vw <= 1050 ? .79 : .75) : vw / 2
+    const startY = vh - 200 + (index === 1 || index === 2 ? 388 : 328) - stackIndex * 8 - startWidth * .75
+    const aboutTextWidth = vw <= 1050
+      ? Math.min(500, vw * .85 - endWidth - 100)
+      : Math.min(500, vw * .5 - endWidth / 2 - 50)
+    const endX = index === 0
+      ? vw * (vw <= 1050 ? .15 : .25) + aboutTextWidth + 50 + endWidth / 2
+      : vw / 2
     const endY = vh * (index === 0 ? .3 : .08) + endWidth * .75 - 80
     const firstHalf = Math.min(1, openProgress * 2)
     const secondHalf = Math.max(0, openProgress * 2 - 1)

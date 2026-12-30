@@ -1,0 +1,113 @@
+@media (max-width: 600px) {
+  .intro-deck { width: min(224px, calc(70vw - 17px), 38.5svh); transform: none; }
+  .intro-phase-3 .intro-anna, .intro-phase-4 .intro-anna,
+  .intro-phase-5 .intro-anna, .intro-phase-6 .intro-anna,
+  .intro-phase-7 .intro-anna, .intro-phase-8 .intro-anna { transform: translate(calc(-50vw + 12px + 25%), calc(-50svh + 24px + 25%)) scale(.5); }
+  .intro-card:nth-child(1) { --mobile-fan-offset: 0; }
+  .intro-card:nth-child(2) { --mobile-fan-offset: 1; }
+  .intro-card:nth-child(3) { --mobile-fan-offset: 2; }
+  .intro-card:nth-child(4) { --mobile-fan-offset: -2; }
+  .intro-card:nth-child(5) { --mobile-fan-offset: -1; }
+  .intro-phase-4 .intro-card:not(.intro-anna) { transform: translateX(calc(var(--mobile-fan-offset) * 10vw)) rotate(calc(var(--mobile-fan-offset) * 12deg)) scale(.8); }
+  .intro-phase-5 .intro-card:not(.intro-anna), .intro-phase-6 .intro-card:not(.intro-anna), .intro-phase-7 .intro-card:not(.intro-anna), .intro-phase-8 .intro-card:not(.intro-anna) {
+    transform: translateX(calc(var(--mobile-fan-offset) * 10vw)) rotate(0);
+  }
+  .intro-scene:is(.intro-phase-4, .intro-phase-5, .intro-phase-6, .intro-phase-7, .intro-phase-8) .intro-card:nth-child(1) { z-index: 3; }
+  .intro-scene:is(.intro-phase-4, .intro-phase-5, .intro-phase-6, .intro-phase-7, .intro-phase-8) .intro-card:is(:nth-child(2), :nth-child(5)) { z-index: 2; }
+  .technologies-section { top: 27%; right: 50%; width: min(330px, 86vw); transform: translateX(50%); }
+  .floating-technology { font-size: clamp(9px, 2.4vw, 12px); }
+  .portfolio-page.is-scrolled .about-section,
+  .portfolio-page.is-scrolled .projects-section { left: 24px; }
+  .projects-section { top: 33%; left: 24px; right: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .project-card { padding: 5px; }
+  .project-card-inner { padding: 8px 5px; }
+  .project-card-footer { font-size: 10px; }
+  .project-card-ornament { font-size: 22px; }
+  .project-card-image-frame { margin: 6px 0; }
+  .project-card-copy { gap: 5px; }
+  .project-card-title { font-size: clamp(12px, 3.5vw, 17px); }
+  .project-card-description { font-size: clamp(10px, 2.6vw, 13px); line-height: 1.3; }
+  .about-section {
+    top: 34%;
+    left: 24px;
+    right: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 32%);
+    gap: 16px;
+  }
+  .about-section p { font-size: 12px }
+  .portfolio-header { padding: 30px 24px; }
+  .pick-card-heading { top: calc((100svh - 183px) / 2); font-size: clamp(32px, 9vw, 48px); }
+  .tarot-nav { width: 100vw; height: 215px; bottom: -32px; }
+  .tarot-card { width: 112px; height: auto; border-radius: 11px; }
+  .portfolio-page.is-scrolled .tarot-card { width: min(190px, calc(50vw - 12px), 30svh); height: auto; }
+  .card-face { padding: 3px; }
+  .tarot-card .card-back, .has-front-image .card-front { padding: 0; }
+  .card-back-inner, .card-front-image { border-radius: 9px; }
+  .card-back-symbol { font-size: 38px; }
+  .card-back-label { font-size: 17px; }
+  .portfolio-page.is-scrolled .card-back-label { font-size: 12px; }
+  .card-inner { border-radius: 7px; padding: 7px 3px; }
+  .card-number { font-size: 11px; }
+  .card-stars { font-size: 13px; }
+  .card-symbol { font-size: 64px; }
+  .portfolio-page.is-scrolled .portfolio-header { display: none; }
+  .portfolio-page.is-scrolled .pick-card-heading {
+    top: 30px;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100vw - 48px);
+    max-width: none;
+    text-align: center;
+    font-size: clamp(30px, 8vw, 42px);
+  }
+  .portfolio-page:not(.is-scrolled) .pick-card-heading {
+    top: auto;
+    bottom: max(36px, env(safe-area-inset-bottom));
+    font-size: clamp(30px, 8vw, 42px);
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-nav {
+    top: 50%;
+    bottom: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    touch-action: pan-y;
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card,
+  .portfolio-page:not(.is-scrolled) .tarot-card:hover,
+  .portfolio-page:not(.is-scrolled) .tarot-card:focus-visible {
+    z-index: 1;
+    width: 190px;
+    height: 290px;
+    opacity: .55;
+    transform-origin: center;
+    transform: translateX(-50%);
+    transition: transform 450ms cubic-bezier(.2,.8,.2,1), opacity 450ms ease;
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-0 {
+    transform: translateX(calc(-50% - 16vw)) translateY(-100px) scale(.58);
+    opacity: .4;
+    pointer-events: none;
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-1 {
+    z-index: 2;
+    transform: translateX(calc(-50% - 31vw)) translateY(-42px) scale(.78);
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-3 {
+    z-index: 2;
+    transform: translateX(calc(-50% + 31vw)) translateY(-42px) scale(.78);
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-4 {
+    transform: translateX(calc(-50% + 16vw)) translateY(-100px) scale(.58);
+    opacity: .4;
+    pointer-events: none;
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active,
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active:hover,
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active:focus-visible {
+    z-index: 3;
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  .portfolio-page:not(.is-scrolled) .card-symbol { font-size: 98px; }
+}

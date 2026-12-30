@@ -1,0 +1,111 @@
+.technologies-section {
+  position: fixed;
+  z-index: 1;
+  top: 29%;
+  right: 9%;
+  width: min(520px, 46vw, 60svh);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 350ms ease, visibility 350ms ease;
+}
+
+.technologies-section.is-visible { 
+  opacity: 1; 
+  visibility: visible; 
+  pointer-events: auto;
+}
+
+.crystal-display { flex: none; width: 100%; }
+.crystal-ball {
+  display: block;
+  padding: 0;
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #d5e5ff59;
+  border-radius: 50%;
+  background: radial-gradient(circle at 39% 31%, #a4a8dd69 0, #6268a666 28%, #292451ad 60%, #090e29f0 84%),
+    radial-gradient(circle at 72% 80%, #a28adf8c, transparent 40%);
+  box-shadow: inset 18px 20px 38px #e6ecff38, inset -30px -34px 52px #02061ae0, inset 0 0 60px #968dc054, 0 0 42px #a18cf34d, 0 26px 76px #080718d9;
+}
+button.crystal-ball { cursor: pointer; }
+button.crystal-ball:focus-visible { outline: 2px solid #e8dfff; outline-offset: 5px; }
+.crystal-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, #dbd3ff24, transparent 68%);
+  filter: blur(20px);
+}
+.technology-cloud {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.floating-technology {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  will-change: transform, opacity, filter;
+  padding: .3em .55em;
+  border: 1px solid #e8e4ff70;
+  border-radius: 999px;
+  background: #e8dfff19;
+  color: #fff;
+  font-size: clamp(11px, 1.2vw, 17px);
+  white-space: nowrap;
+  text-shadow: 0 0 12px #fff;
+  box-shadow: 0 0 16px #b5a6f53d;
+}
+.crystal-stand {
+  display: block;
+  width: 78%;
+  height: auto;
+  margin: -3% auto 0;
+  overflow: visible;
+  filter: drop-shadow(0 16px 16px #020513b8);
+}
+.technology-list {
+  flex: 1;
+  min-width: 0;
+  height: var(--ball-size);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #eeeaff;
+  font-size: clamp(13px, 1.3vw, 17px);
+  line-height: 1.35;
+  text-shadow: 0 0 12px #a99ae6a6;
+}
+.technology-list li,
+.mobile-technology-list > span {
+  display: flex;
+  align-items: center;
+  height: 10%;
+  margin-left: var(--arc-offset);
+  white-space: nowrap;
+  animation: technology-reveal 360ms ease-out both;
+  animation-delay: calc(var(--reveal-order) * 95ms);
+}
+.technology-list li { margin-left: calc(var(--arc-offset) - 68px); }
+.technology-list[hidden] { display: none; }
+.technologies-section.is-closing .technology-list li,
+.mobile-technology-list.is-closing > span {
+  animation-name: technology-hide;
+  animation-timing-function: ease-in;
+  animation-delay: calc(var(--hide-order) * 95ms);
+}
+@keyframes technology-reveal {
+  from { opacity: 0; transform: translateX(-18px); filter: blur(5px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@keyframes technology-hide {
+  from { opacity: 1; transform: translateX(0); filter: blur(0); }
+  to { opacity: 0; transform: translateX(-18px); filter: blur(5px); }
+}
+

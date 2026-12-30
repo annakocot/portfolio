@@ -1,0 +1,8 @@
+@media (prefers-reduced-motion: reduce) {
+  .technology-list li, .mobile-technology-list > span { animation: none; }
+  .tarot-card, .card-flip, .pick-card-heading, .about-section, .projects-section, .experience-section, .technologies-section, .simple-section { transition: none; }
+  .card-carousel-card { transition: none; }
+  .pick-card-heading.is-typing { width: auto; animation: none; }
+  .title.is-typing { animation: none; }
+}
+

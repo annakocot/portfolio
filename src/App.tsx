@@ -106,8 +106,8 @@ function App() {
   if (isMobile) return <MobilePortfolio introPhase={introPhase} introReady={introReady} />
 
   return (
-    <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${introPhase < 5 ? ' is-introducing' : ''}${introPhase < 7 ? ' is-header-introducing' : ''}${introPhase < 8 ? ' is-role-pending' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .28) / .12, isContactStage ? 1 : (.78 - scrollProgress) / .12)) } as CSSProperties}>
-      <Home heading={selectedCard === null ? 'Pick a card' : ''} typing={introPhase >= 5 && !isScrolled && selectedCard === null} roleTyping={introPhase >= 8 && !isScrolled} />
+    <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${selectedCard === 1 || selectedCard === 2 ? ' is-carousel-stage' : ''}${introPhase < 6 ? ' is-introducing' : ''}${introPhase < 4 ? ' is-header-introducing' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .28) / .12, isContactStage ? 1 : (.78 - scrollProgress) / .12)) } as CSSProperties}>
+      <Home heading={selectedCard === null ? 'Pick a card' : ''} typing={introPhase >= 6 && !isScrolled && selectedCard === null} roleTyping={introPhase >= 4 && !isScrolled} />
       <div className={`intro-scene ${introPhase === 0 && !introReady ? 'intro-pending' : `intro-phase-${introPhase}`}`} aria-hidden="true">
         <div className="intro-deck">
           {cards.map((card, index) => <div className="intro-card" key={card.label} style={{ '--intro-index': index } as CSSProperties}><span className="intro-card-back" /></div>)}

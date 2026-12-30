@@ -1,0 +1,30 @@
+@media (max-width: 600px) {
+  .mobile-portfolio-page { min-height: 100svh; background: #070e22; }
+  .mobile-portfolio-page.is-introducing > .mobile-portfolio-section { visibility: hidden; }
+  .mobile-page-header { display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; padding: 24px 12px 0; white-space: nowrap; transition: opacity 1200ms ease; }
+  .mobile-portfolio-page.is-header-introducing > .mobile-page-header { opacity: 0; }
+  .mobile-page-header h1 { font-size: clamp(20px, 6vw, 29px); }
+  .mobile-page-header p { margin: 0; color: #909cb5; font-size: clamp(10px, 2.8vw, 13px); letter-spacing: .02em; text-transform: uppercase; }
+  .mobile-portfolio-section { min-height: 70svh; padding: 48px 24px 88px; border-bottom: 1px solid #cbdcff25; scroll-margin-top: 16px; }
+  .mobile-portfolio-section:last-of-type { min-height: 100svh; padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+  .mobile-section-heading { width: min(160px, 38vw); margin: 0 auto 32px; }
+  .mobile-section-heading img { display: block; width: 100%; height: auto; border-radius: 9px; }
+  .mobile-section-content { max-width: 520px; margin: 0 auto; }
+  .mobile-portfolio-page .mobile-projects-content { grid-template-columns: 1fr; }
+  .mobile-portfolio-page .mobile-project { aspect-ratio: auto; min-height: 240px; }
+  .mobile-portfolio-page .mobile-project .project-card-title,
+  .mobile-portfolio-page .mobile-experience-card .project-card-title { font-size: 15px; }
+  .mobile-portfolio-page .mobile-project .project-card-description,
+  .mobile-portfolio-page .mobile-experience-card .experience-description,
+  .mobile-portfolio-page .mobile-section-content .about-description,
+  .mobile-portfolio-page .mobile-contact-content > span:not(.contact-icons) { font-size: 12px; }
+  .mobile-contact-content { display: grid; gap: 16px; text-align: center; }
+  .mobile-contact-content strong { font-family: 'Pirata One', sans-serif; font-size: 30px; font-weight: 400; }
+  .mobile-contact-content .contact-icons { display: flex; justify-content: center; }
+  .mobile-page-nav { position: fixed; z-index: 20; inset: 0; pointer-events: none; }
+  .mobile-page-nav .mobile-reopen-menu { position: fixed; inset: 0; background: #070e22; touch-action: none; }
+  .mobile-page-nav .mobile-swipe-cue { top: calc(50% + min(224px, calc(70vw - 17px), 38.5svh) * .75 + 22px); bottom: auto; }
+  .mobile-page-nav .mobile-menu-toggle { pointer-events: auto; }
+}
+
+

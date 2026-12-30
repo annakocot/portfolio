@@ -1,0 +1,46 @@
+.projects-section, .experience-section {
+  position: fixed;
+  z-index: 1;
+  top: 44%;
+  left: 56px;
+  right: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 350ms ease, visibility 350ms ease;
+}
+.projects-section.is-visible, .experience-section.is-visible { 
+  opacity: 1; 
+  visibility: visible;
+}
+.simple-section {
+  position: fixed;
+  z-index: 1;
+  top: calc(13svh + min(339px, 45svh) - 80px);
+  left: 50%;
+  width: min(680px, calc(100vw - 112px));
+  transform: translateX(-50%);
+  color: #b7c1d5;
+  text-align: center;
+  font-size: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 350ms ease, visibility 350ms ease;
+}
+.simple-section.is-visible { opacity: 1; visibility: visible; }
+.portfolio-page.is-scrolled .about-section,
+.portfolio-page.is-scrolled .projects-section,
+.portfolio-page.is-scrolled .experience-section,
+.portfolio-page.is-scrolled .technologies-section,
+.portfolio-page.is-scrolled .simple-section,
+.portfolio-page.is-scrolled .tarot-card,
+.portfolio-page.is-scrolled .card-flip { transition: none; }
+.portfolio-page.is-scrolled .about-section.is-visible,
+.portfolio-page.is-scrolled .projects-section.is-visible,
+.portfolio-page.is-scrolled .experience-section.is-visible,
+.portfolio-page.is-scrolled .technologies-section.is-visible,
+.portfolio-page.is-scrolled .simple-section.is-visible { opacity: var(--content-opacity); }
+

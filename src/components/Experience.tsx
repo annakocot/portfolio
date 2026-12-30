@@ -1,3 +1,5 @@
+import { CardCarousel } from './CardCarousel'
+
 const experience = [
   {
     heading: 'Co-founder & Frontend Developer — Moranapps',
@@ -44,13 +46,8 @@ function ExperienceCard({ item }: { item: typeof experience[number] }) {
 
 export function Experience({ visible }: { visible: boolean }) {
   return (
-    <section className={`experience-section${visible ? ' is-visible' : ''}`} aria-label="Experience" aria-hidden={!visible}>
-      {experience.map((item) => (
-        <article className="experience-card" key={item.heading}>
-          <ExperienceCard item={item} />
-        </article>
-      ))}
-    </section>
+    <CardCarousel items={experience.map((item) => ({ key: item.heading, content: <ExperienceCard item={item} /> }))}
+      label="Experience" sectionClassName={`experience-section${visible ? ' is-visible' : ''}`} cardClassName="experience-card" visible={visible} />
   )
 }
 

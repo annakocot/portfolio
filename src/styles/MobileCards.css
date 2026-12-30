@@ -1,0 +1,103 @@
+@media (max-width: 600px) {
+  .portfolio-page.is-scrolled .about-section,
+  .portfolio-page.is-scrolled .projects-section,
+  .portfolio-page.is-scrolled .experience-section,
+  .portfolio-page.is-scrolled .technologies-section,
+  .portfolio-page.is-scrolled .simple-section { display: none; }
+  .portfolio-page .tarot-nav,
+  .portfolio-page:not(.is-scrolled) .tarot-nav {
+    top: auto;
+    bottom: 0;
+    height: 128px;
+    transform: translateX(-50%);
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card,
+  .portfolio-page:not(.is-scrolled) .tarot-card:hover,
+  .portfolio-page:not(.is-scrolled) .tarot-card:focus-visible,
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active {
+    transform: translateX(-50%) translateY(calc(145px - 50svh));
+  }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-0 { transform: translateX(calc(-50% - 16vw)) translateY(calc(45px - 50svh)) scale(.58); }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-1 { transform: translateX(calc(-50% - 31vw)) translateY(calc(103px - 50svh)) scale(.78); }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-3 { transform: translateX(calc(-50% + 31vw)) translateY(calc(103px - 50svh)) scale(.78); }
+  .portfolio-page:not(.is-scrolled) .tarot-card.mobile-position-4 { transform: translateX(calc(-50% + 16vw)) translateY(calc(45px - 50svh)) scale(.58); }
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active,
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active:hover,
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active:focus-visible { transform: translateX(-50%) translateY(calc(145px - 50svh)); }
+  .portfolio-page:not(.is-scrolled) .pick-card-heading { top: 21svh; bottom: auto; transform: translate(-50%, -50%); }
+  .portfolio-page.is-scrolled .tarot-card.is-selected { display: block; }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:hover,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:focus-visible,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child:hover,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:first-child:focus-visible,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:not(:first-child),
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:not(:first-child):hover,
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card.is-selected:not(:first-child):focus-visible {
+    z-index: 10;
+    width: 100vw;
+    height: 100svh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: #070e22;
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card:not(.is-selected),
+  .portfolio-page.is-scrolled .tarot-hand.has-selection:has(.tarot-card:not(.is-selected):is(:hover, :focus-visible)) .tarot-card:not(.is-selected) {
+    transform-origin: center;
+    transform: translateX(calc(-50% + (var(--stack-index) - 2) * 56px)) translateY(calc(min(285px, calc(75vw - 18px), 45svh) - 72px)) rotate(calc(-12deg + var(--stack-index) * 8deg));
+  }
+  .portfolio-page.is-scrolled .tarot-hand.has-selection:has(.tarot-card:not(.is-selected):is(:hover, :focus-visible)) .tarot-card:not(.is-selected):is(:hover, :focus-visible) {
+    transform: translateX(-50%) translateY(-174px) rotate(0deg);
+  }
+  .portfolio-page.is-scrolled .tarot-card.is-selected .card-front { padding: calc(24px * var(--card-open-progress, 1)); padding-bottom: calc(120px * var(--card-open-progress, 1)); }
+  .portfolio-page.is-scrolled .tarot-card.is-selected .card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: auto;
+  }
+  .portfolio-page.is-scrolled .tarot-card.is-selected .card-front-image {
+    display: block;
+    width: min(120px, 18svh);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    flex: none;
+  }
+  .portfolio-page.is-scrolled .tarot-card.is-selected .mobile-card-content {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    text-align: left;
+    min-height: 0;
+    flex: none;
+  }
+  .mobile-about-content { display: block; font-size: 15px; line-height: 1.4; }
+  .mobile-projects-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .mobile-experience-content { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .mobile-project, .mobile-experience-card { display: block; padding: 4px; border-radius: 7px; }
+  .mobile-project { aspect-ratio: 3 / 4; }
+  .mobile-experience-card .project-card-inner { gap: 8px; }
+  .mobile-experience-card .experience-dates { font-size: 10px; }
+  .mobile-experience-card .experience-description { font-size: 10px; line-height: 1.35; }
+  .mobile-project .project-card-inner, .mobile-experience-card .project-card-inner { padding: 5px 3px; border-radius: 4px; }
+  .mobile-project .project-card-footer, .mobile-experience-card .project-card-footer { font-size: 8px; }
+  .mobile-project .project-card-ornament, .mobile-experience-card .project-card-ornament { font-size: 17px; }
+  .mobile-project .project-card-image-frame { margin: 3px 0; }
+  .mobile-project .project-card-copy, .mobile-experience-card .project-card-copy { gap: 3px; }
+  .mobile-project .project-card-title, .mobile-experience-card .project-card-title { font-size: 11px; }
+  .mobile-project .project-card-rule, .mobile-experience-card .project-card-rule { width: 24px; }
+  .mobile-project .project-card-description, .mobile-experience-card .project-card-description { font-size: 9px; line-height: 1.2; }
+  .mobile-empty-content { display: block; padding: 24px 8px; color: #b7c1d5; text-align: center; }
+  .mobile-technologies-content { display: block; width: 100%; margin: 0 auto; text-align: center; }
+  .mobile-technologies-content .crystal-ball { display: block; width: min(220px, 64vw); margin: 0 auto; }
+  .mobile-technologies-content .crystal-stand { display: block; width: min(170px, 50vw); }
+  .mobile-technology-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 0; height: auto; margin: 0 0 22px; font-size: 14px; }
+  .mobile-technology-list > span { display: inline-flex; height: auto; margin: 0; white-space: normal; }
+  .mobile-technology-list > span:not(:last-child)::after { content: ' · '; white-space: pre; }
+}

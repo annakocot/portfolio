@@ -1,0 +1,61 @@
+.about-section  {
+  position: fixed;
+  z-index: 1;
+  top: 44%;
+  left: 56px;
+  right: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 350ms ease, visibility 350ms ease;
+  font-size: 18px;
+  max-width: 500px;
+}
+
+.about-section.is-visible {
+   opacity: 1; 
+   visibility: visible; 
+}
+
+.about-section .about-title {
+  font-family: 'Pirata One';
+  font-size: 40px;
+}
+
+.about-section p {
+  margin: 10px 0;
+}
+
+.about-section-mobile  {
+  position: fixed;
+  z-index: 1;
+  top: 44%;
+  left: 56px;
+  right: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30vw);
+  align-items: center;
+  gap: clamp(32px, 8vw, 120px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 350ms ease, visibility 350ms ease;
+}
+
+.about-section-mobile.is-visible {
+   opacity: 1; 
+   visibility: visible; 
+  }
+
+.about-section-mobile p { 
+  max-width: 640px; 
+  margin: 0; 
+  font-size: 12px; 
+  line-height: 1.35; 
+}
+
+
+

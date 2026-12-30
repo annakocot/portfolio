@@ -1,0 +1,56 @@
+.portfolio-header {
+  position: fixed;
+  
+  z-index: 1;
+  padding: 48px 56px;
+  pointer-events: none;
+}
+
+.title { 
+  margin: 9px 0 0; 
+  color: #909cb5; 
+  font-size: 20px; 
+  letter-spacing: 0.08em; 
+  text-transform: uppercase; 
+}
+
+h1 { 
+  margin: 0; 
+  font-size: clamp(32px, 2.4vw, 60px); 
+  font-weight: 300; 
+  letter-spacing: -0.035em; 
+}
+
+.pick-card-heading {
+  font-family: 'Pirata One', sans-serif;
+  position: fixed;
+  z-index: 1;
+  top: 12svh;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100vw - 48px);
+  text-align: center;
+  pointer-events: none;
+  font-size: 70px;
+  transition: top 1950ms cubic-bezier(.2,.8,.2,1), bottom 1950ms cubic-bezier(.2,.8,.2,1);
+}
+
+.portfolio-page.is-scrolled .pick-card-heading {
+  top: 248px;
+  left: 56px;
+  transform: translateY(-50%);
+  max-width: calc(50vw - clamp(75px, 9vw, 140px) - 168px);
+  text-align: left;
+  font-size: clamp(32px, 4vw, 70px);
+}
+.portfolio-page.is-header-introducing .portfolio-header,
+.portfolio-page.is-introducing .pick-card-heading,
+.portfolio-page.is-introducing .tarot-nav { opacity: 0; pointer-events: none; }
+.portfolio-header, .pick-card-heading, .tarot-nav { transition: opacity 1200ms ease; }
+.portfolio-page:has(.intro-phase-5) .tarot-nav { opacity: 1; pointer-events: none; }
+.pick-card-heading.is-typing { overflow: hidden; width: 0; max-width: none; white-space: nowrap; animation: type-prompt 3300ms steps(14, end) both; }
+@keyframes type-prompt { to { width: 14ch; } }
+.title.is-typing { width: max-content; white-space: nowrap; animation: type-role 2700ms steps(17, end) both; }
+@keyframes type-role { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+

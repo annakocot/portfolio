@@ -1,0 +1,49 @@
+@media (max-width: 600px) {
+  .portfolio-header { left: 0; right: 0; padding: 18px 12px; }
+  .portfolio-header > div { display: flex; align-items: baseline; justify-content: center; gap: 8px; white-space: nowrap; }
+  .portfolio-header h1 { font-size: clamp(20px, 6vw, 29px); flex: none; }
+  .portfolio-header .title { margin: 0; font-size: clamp(10px, 2.8vw, 13px); letter-spacing: .02em; }
+  .portfolio-page:not(.is-scrolled) .tarot-nav { bottom: calc(50svh - min(224px, calc(70vw - 17px), 38.5svh) * .75); }
+  .mobile-swipe-cue { position: absolute; z-index: 20; left: 50%; bottom: -72px; width: 128px; height: 48px; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+  .mobile-swipe-track { position: absolute; inset: 5px 0 auto; display: flex; gap: 10px; width: max-content; animation: mobile-swipe-cards 1.8s ease-in-out infinite; }
+  .mobile-swipe-track > span { display: block; width: 24px; height: 34px; border: 1px solid #cbdcff; border-radius: 3px; background: #172541; box-shadow: inset 0 0 0 2px #172541, inset 0 0 0 3px #8ea9d5; }
+  .mobile-swipe-hand { position: absolute; top: 17px; left: 81px; color: #fff; font-size: 28px; line-height: 1; text-shadow: 0 1px 5px #070e22; animation: mobile-swipe-finger 1.8s ease-in-out infinite; }
+  @keyframes mobile-swipe-cards { 0%, 15% { transform: translateX(4px); } 75%, 100% { transform: translateX(-30px); } }
+  @keyframes mobile-swipe-finger { 0%, 15% { transform: translateX(0) rotate(25deg); } 75%, 100% { transform: translateX(-45px) rotate(0deg); } }
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active .card-flip { transform: rotateY(0deg); }
+  .portfolio-page:not(.is-scrolled) .tarot-card:is(:hover, :focus-visible) .card-flip { transform: rotateY(180deg); }
+  .portfolio-page:not(.is-scrolled) .tarot-card.is-mobile-active:is(:hover, :focus-visible) .card-flip { transform: rotateY(0deg); }
+  .portfolio-page.is-scrolled .tarot-nav { pointer-events: none; }
+  .mobile-menu-toggle { position: fixed; z-index: 50; left: calc(50% - 60px); bottom: -30px; width: 120px; height: 180px; border: 1px solid #cbdcffaa; border-radius: 7px; background: url('../assets/rewers.png') center / cover; box-shadow: 0 4px 18px #000b; transform: rotate(90deg); cursor: pointer; pointer-events: auto; }
+  .mobile-menu-toggle:focus-visible { outline: 2px solid #cbdcff; outline-offset: 4px; }
+  .mobile-menu-open .tarot-hand { visibility: hidden; }
+  .mobile-reopen-menu { position: absolute; z-index: 40; left: 0; bottom: 0; width: 100vw; height: 100svh; background: #070e22ee; pointer-events: auto; }
+  .mobile-reopen-menu > p { position: absolute; top: 12svh; left: 0; right: 0; margin: 0; font-family: 'Pirata One', sans-serif; font-size: clamp(30px, 8vw, 42px); text-align: center; }
+  .mobile-reopen-card { position: absolute; top: 50%; left: 50%; width: min(224px, calc(70vw - 17px), 38.5svh); aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 11px; background: transparent; transform: translate(-50%, -50%); transition: transform 450ms cubic-bezier(.2,.8,.2,1); pointer-events: auto; cursor: pointer; }
+  .mobile-reopen-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .mobile-reopen-flip { position: relative; display: block; width: 100%; height: 100%; border-radius: inherit; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform 700ms ease-in-out; }
+  .mobile-reopen-card.is-mobile-active .mobile-reopen-flip { transform: rotateY(0deg); }
+  .mobile-reopen-face { position: absolute; inset: 0; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .mobile-reopen-face-back { transform: rotateY(180deg); background: url('../assets/rewers.png') center / cover; }
+  .mobile-reopen-menu.is-opening .mobile-reopen-card { pointer-events: none; }
+  .mobile-reopen-menu.is-opening .mobile-reopen-card.is-mobile-active .mobile-reopen-flip { animation: mobile-about-flip 1950ms ease-in-out both; }
+  @keyframes mobile-about-flip { from { transform: rotateY(180deg); } to { transform: rotateY(0deg); } }
+  .mobile-reopen-back { display: block; width: 100%; height: 100%; border-radius: inherit; background: url('../assets/rewers.png') center / cover; }
+  .mobile-reopen-card.mobile-position-0 { transform: translate(calc(-50% - 20vw), -50%); }
+  .mobile-reopen-card.mobile-position-1 { transform: translate(calc(-50% - 10vw), -50%); }
+  .mobile-reopen-card.mobile-position-3 { transform: translate(calc(-50% + 10vw), -50%); }
+  .mobile-reopen-card.mobile-position-4 { transform: translate(calc(-50% + 20vw), -50%); }
+  .mobile-reopen-card:is(.mobile-position-0, .mobile-position-4) { z-index: 1; }
+  .mobile-reopen-card:is(.mobile-position-1, .mobile-position-3) { z-index: 2; }
+  .mobile-reopen-card.is-wrapping { transition: none; }
+  .mobile-reopen-card.is-mobile-active { z-index: 3; transform: translate(-50%, -50%); }
+  .mobile-reopen-card:focus-visible { outline: 2px solid #cbdcff; outline-offset: 5px; }
+  .portfolio-page.is-scrolled .tarot-card:not(.is-selected) { opacity: 0; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-swipe-track, .mobile-swipe-hand { animation: none; }
+  .mobile-reopen-card, .mobile-reopen-flip { transition: none; }
+  .mobile-reopen-menu.is-opening .mobile-reopen-card.is-mobile-active .mobile-reopen-flip { animation: none; }
+}
+
