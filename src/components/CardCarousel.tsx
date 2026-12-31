@@ -2,12 +2,13 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 type CarouselItem = { key: string; content: ReactNode }
 
-export function CardCarousel({ items, label, sectionClassName, cardClassName, visible }: {
+export function CardCarousel({ items, label, sectionClassName, cardClassName, visible, onMove }: {
   items: CarouselItem[]
   label: string
   sectionClassName: string
   cardClassName: string
   visible: boolean
+  onMove?: () => void
 }) {
   const sectionRef = useRef<HTMLElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
@@ -17,12 +18,13 @@ export function CardCarousel({ items, label, sectionClassName, cardClassName, vi
   const lastWheelTime = useRef(0)
 
   const move = useCallback((direction: number) => {
+    onMove?.()
     const current = activeIndexRef.current
     const next = (current + direction + items.length) % items.length
     activeIndexRef.current = next
     setPreviousIndex(current)
     setActiveIndex(next)
-  }, [items.length])
+  }, [items.length, onMove])
 
   useEffect(() => {
     if (!visible) return
@@ -34,7 +36,7 @@ export function CardCarousel({ items, label, sectionClassName, cardClassName, vi
       const delta = horizontal ? event.deltaX : event.deltaY
       if (Math.abs(delta) < 2) return
       event.preventDefault()
-      const cardContent = section.querySelector<HTMLElement>('.card-carousel-card.is-active .project-card-inner')
+      const cardContent = section.querySelector<HTMLElement>('.card-carousel-card.is-active .project-card-back:not([inert]), .card-carousel-card.is-active .project-card-inner:not(.is-flippable)')
       if (!horizontal && cardContent) {
         const remaining = cardContent.scrollHeight - cardContent.clientHeight - cardContent.scrollTop
         if ((delta > 0 && remaining > 1) || (delta < 0 && cardContent.scrollTop > 1)) {

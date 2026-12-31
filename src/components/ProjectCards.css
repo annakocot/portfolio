@@ -4,10 +4,12 @@
   flex-direction: column;
   min-width: 0;
   padding: 7px;
-  border: 1px solid #000;
+  border: 1px solid #cfb997;
   border-radius: 12px;
-  background: #cfb997;;
-  color: #000;
+  background: #011138;;
+  color: #cfb997;
   box-shadow: 0 12px 30px #00051255, inset 0 0 22px #dce8ff0a;
 }
-.project-card { min-height: 240px; }
+.project-card { 
+  min-height: 240px; 
+}

@@ -1,4 +1,4 @@
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa"
+import { FaGithub, FaLinkedin } from "react-icons/fa"
 
 export function Contact({ visible }: { visible: boolean }) {
   return <section className={`simple-section${visible ? ' is-visible' : ''}`} aria-label="Contact" aria-hidden={!visible}>

@@ -1,11 +1,68 @@
-.experience-section { width: min(900px, calc(100vw - 112px)); left: 50%; right: auto; transform: translateX(-50%); }
-.experience-card { min-height: 220px; }
-.experience-card .project-card-inner { gap: 18px; align-items: stretch; text-align: left; }
-.experience-card .project-card-copy { justify-items: start; }
+.experience-section {
+   width: min(900px, calc(100vw - 112px)); 
+   left: 50%; 
+   right: auto; 
+   transform: translateX(-50%); 
+}
+
+.experience-section .experience-card {
+  top: 50%;
+  height: min(420px, calc(100% - 28px));
+  translate: 0 -50%;
+}
+
+.experience-card .project-card-inner,
+.mobile-experience-card .project-card-inner {
+   flex-direction: column;
+   justify-content: center;
+   gap: 10px;
+   align-items: center;
+   text-align: center;
+}
+
+.experience-card-image {
+  display: block;
+  flex: none;
+  width: min(96px, 24vw);
+  height: auto;
+  border-radius: 6px;
+}
+
+.experience-card .project-card-copy,
+.mobile-experience-card .project-card-copy {
+   justify-items: center;
+   text-align: center;
+}
+
 .experience-card .project-card-ornament,
-.experience-card .project-card-footer { align-self: center; }
-.experience-card .project-card-ornament { font-size: 30px; }
-.experience-card .project-card-title { font-size: clamp(17px, 1.6vw, 23px); }
-.experience-dates { color: #453b2e; font-family: Georgia, serif; font-size: 13px; letter-spacing: .08em; }
-.experience-description { display: grid; gap: 8px; color: #29231d; font-size: 14px; line-height: 1.4; text-align: left; }
-.experience-description > span { display: block; }
+.experience-card .project-card-footer { 
+  align-self: center; 
+}
+
+.experience-card .project-card-ornament { 
+  font-size: 30px; 
+}
+
+.experience-card .project-card-title {
+   font-size: clamp(17px, 1.6vw, 23px); 
+}
+
+.experience-dates { 
+  color: #cfb997; 
+  font-family: Georgia, serif; 
+  font-size: 16px; 
+  letter-spacing: .08em; 
+}
+
+.experience-description { 
+  display: grid; 
+  gap: 8px; 
+  color: #cfb997; 
+  font-size: 18px; 
+  line-height: 1.4; 
+  text-align: center; 
+}
+
+.experience-description > span {
+  display: block;
+}

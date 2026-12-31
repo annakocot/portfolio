@@ -11,13 +11,13 @@ const wrapCardIndex = (index: number) => (index + cards.length) % cards.length
 const mobileOffset = (index: number, activeIndex: number) =>
   ((index - activeIndex + cards.length + Math.floor(cards.length / 2)) % cards.length) - Math.floor(cards.length / 2)
 
-type NavbarProps = { selectedCard: number | null; scrollProgress: number; isMobile: boolean; isScrolled: boolean; mobileCard: number; onMobileCardChange: (index: number) => void; onCardSelect: (index: number) => void }
+type NavbarProps = { selectedCard: number | null; scrollProgress: number; technologyLift: number; isMobile: boolean; isScrolled: boolean; mobileCard: number; onMobileCardChange: (index: number) => void; onCardSelect: (index: number) => void }
 
 const mix = (start: number, end: number, progress: number) => start + (end - start) * progress
-const getOpenProgress = (progress: number, isLastCard = false) =>
-  Math.max(0, Math.min(1, progress / .3, isLastCard ? 1 : (.9 - progress) / .2))
+const getOpenProgress = (progress: number, isLastCard = false, isTechnologyCard = false) =>
+  Math.max(0, Math.min(1, progress / .3, isLastCard ? 1 : isTechnologyCard ? (1 - progress) / .1 : (.9 - progress) / .2))
 
-export function Navbar({ selectedCard, scrollProgress, isMobile, isScrolled, mobileCard, onMobileCardChange, onCardSelect }: NavbarProps) {
+export function Navbar({ selectedCard, scrollProgress, technologyLift, isMobile, isScrolled, mobileCard, onMobileCardChange, onCardSelect }: NavbarProps) {
   const technologiesList = useTechnologyDisclosure<HTMLSpanElement>(false)
   const swipeStartX = useRef<number | null>(null)
   const ignoreSwipeClick = useRef(false)
@@ -41,7 +41,7 @@ export function Navbar({ selectedCard, scrollProgress, isMobile, isScrolled, mob
     if (!isScrolled || selectedCard !== index) return {}
     const vw = window.innerWidth
     const vh = window.innerHeight
-    const openProgress = getOpenProgress(scrollProgress, index === cards.length - 1)
+    const openProgress = getOpenProgress(scrollProgress, index === cards.length - 1, index === 3)
     const stackIndex = index
     if (isMobile) {
       const startWidth = Math.min(133, (vw / 2 - 12) * .7, vh * .21)
@@ -76,7 +76,8 @@ export function Navbar({ selectedCard, scrollProgress, isMobile, isScrolled, mob
     const centerY = openProgress <= .5 ? mix(startY, vh / 2, firstHalf) : mix(vh / 2, endY, secondHalf)
     return {
       width,
-      transform: `translateX(calc(-50% + ${centerX - vw / 2}px)) translateY(${centerY - (vh - 200 - width * .75)}px) rotate(${mix(-12 + stackIndex * 8, 0, firstHalf)}deg)`,
+      transform: `translateX(calc(-50% + ${centerX - vw / 2}px)) translateY(${centerY - (vh - 200 - width * .75) - (index === 3 ? technologyLift : 0)}px) rotate(${mix(-12 + stackIndex * 8, 0, firstHalf)}deg)`,
+      opacity: index === 3 ? Math.max(0, Math.min(1, (.9 - scrollProgress) / .06)) : undefined,
       transition: 'none',
     }
   }
@@ -85,7 +86,7 @@ export function Navbar({ selectedCard, scrollProgress, isMobile, isScrolled, mob
     const vh = window.innerHeight
     const startWidth = Math.min(133, (window.innerWidth / 2 - 12) * .7, vh * .21)
     const middleWidth = Math.min(window.innerWidth - 48, vh * .5)
-    const openProgress = getOpenProgress(scrollProgress, index === cards.length - 1)
+    const openProgress = getOpenProgress(scrollProgress, index === cards.length - 1, index === 3)
     const firstHalf = Math.min(1, openProgress * 2)
     const secondHalf = Math.max(0, openProgress * 2 - 1)
     const width = openProgress <= .5 ? mix(startWidth, middleWidth, firstHalf) : mix(middleWidth, 120, secondHalf)
@@ -128,7 +129,7 @@ export function Navbar({ selectedCard, scrollProgress, isMobile, isScrolled, mob
                 pickCard(index)
               }}
               style={{ '--card-index': index, '--stack-index': index, ...getSelectedStyle(index) } as CSSProperties}>
-              <span className="card-flip" aria-hidden="true" style={isScrolled && selectedCard === index ? { transform: `rotateY(${180 * (1 - Math.min(1, getOpenProgress(scrollProgress, index === cards.length - 1) * 2))}deg)`, transition: 'none' } : undefined}>
+              <span className="card-flip" aria-hidden="true" style={isScrolled && selectedCard === index ? { transform: `rotateY(${180 * (1 - Math.min(1, getOpenProgress(scrollProgress, index === cards.length - 1, index === 3) * 2))}deg)`, transition: 'none' } : undefined}>
                 <span className="card-face card-front">
                   <img className="card-front-image" src={card.image} alt="" style={getMobileImageStyle(index)} />
                   <span className="mobile-card-content" id={`mobile-card-content-${index}`} style={isScrolled && isMobile && selectedCard === index ? { opacity: Math.max(0, Math.min(1, (scrollProgress - .28) / .12, index === cards.length - 1 ? 1 : (.78 - scrollProgress) / .12)) } : undefined}>

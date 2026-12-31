@@ -18,6 +18,7 @@
 .about-section.is-visible {
    opacity: 1; 
    visibility: visible; 
+   pointer-events: auto;
 }
 
 .about-section .about-title {
@@ -27,6 +28,14 @@
 
 .about-section p {
   margin: 10px 0;
+}
+
+.portfolio-page.is-scrolled .about-section {
+  bottom: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 8px;
 }
 
 .about-section-mobile  {

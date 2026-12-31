@@ -70,10 +70,13 @@ button.crystal-ball:focus-visible { outline: 2px solid #e8dfff; outline-offset: 
   overflow: visible;
   filter: drop-shadow(0 16px 16px #020513b8);
 }
+.technology-lists {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.technology-lists[hidden] { display: none; }
 .technology-list {
-  flex: 1;
-  min-width: 0;
-  height: var(--ball-size);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -82,18 +85,29 @@ button.crystal-ball:focus-visible { outline: 2px solid #e8dfff; outline-offset: 
   line-height: 1.35;
   text-shadow: 0 0 12px #a99ae6a6;
 }
+.technologies-section .technology-list {
+  position: absolute;
+  top: 0;
+  width: calc((100% - var(--ball-size)) / 2);
+  height: var(--ball-size);
+}
+.technology-list-left { left: 0; text-align: right; }
+.technology-list-right { right: 0; text-align: left; }
 .technology-list li,
 .mobile-technology-list > span {
   display: flex;
   align-items: center;
-  height: 10%;
-  margin-left: var(--arc-offset);
   white-space: nowrap;
   animation: technology-reveal 360ms ease-out both;
   animation-delay: calc(var(--reveal-order) * 95ms);
 }
-.technology-list li { margin-left: calc(var(--arc-offset) - 68px); }
-.technology-list[hidden] { display: none; }
+.technology-list li {
+  --arc-inset: calc(var(--ball-size) * var(--arc-factor));
+  position: relative;
+  height: calc(100% / var(--list-count));
+}
+.technology-list-left li { right: calc(-1 * var(--arc-inset)); justify-content: flex-end; margin-right: 18px; }
+.technology-list-right li { left: calc(-1 * var(--arc-inset)); margin-left: 18px; }
 .technologies-section.is-closing .technology-list li,
 .mobile-technology-list.is-closing > span {
   animation-name: technology-hide;

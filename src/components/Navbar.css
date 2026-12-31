@@ -256,12 +256,12 @@
   left: 50%;
   right: auto;
   width: var(--ball-size);
-  transform: translateX(-50%);
+  transform: translate(-50%, calc(-1 * var(--technology-lift, 0px)));
 }
 
-.portfolio-page.is-scrolled .technologies-section.is-expanded { width: min(calc(var(--ball-size) + 320px), calc(100vw - 48px)); }
+.portfolio-page.is-scrolled .technologies-section.is-expanded { width: min(900px, calc(100vw - 48px)); }
 .portfolio-page.is-scrolled .technologies-section.is-closing { opacity: 1; }
-.portfolio-page.is-scrolled .technologies-section .crystal-display { width: var(--ball-size); }
+.portfolio-page.is-scrolled .technologies-section .crystal-display { width: var(--ball-size); margin-inline: auto; }
 .portfolio-page.is-scrolled .tarot-hand.has-selection .tarot-card:not(.is-selected) {
   transform: translateX(calc(-50% + var(--stack-index) * clamp(45px, 6vw, 90px))) translateY(calc(328px - var(--stack-index) * 8px)) rotate(calc(-12deg + var(--stack-index) * 8deg));
 }

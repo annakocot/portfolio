@@ -13,19 +13,22 @@ import annaFrontImage from './assets/star.png'
 import './App.css'
 
 const scrollStageHeight = () => window.innerHeight * 1.6
+const openingScrollHeight = () => window.innerHeight * .75
+const sectionScroll = () => Math.max(0, window.scrollY - openingScrollHeight())
 const getScrollStage = () => Math.min(cards.length,
-  Math.max(0, Math.ceil(window.scrollY / scrollStageHeight())))
+  Math.max(0, Math.ceil(sectionScroll() / scrollStageHeight())))
 const getScrollProgress = () => {
   const stage = getScrollStage()
-  return stage === 0 ? 0 : (window.scrollY / scrollStageHeight()) - stage + 1
+  return stage === 0 ? 0 : (sectionScroll() / scrollStageHeight()) - stage + 1
 }
 
 function App() {
   const [introPhase, setIntroPhase] = useState(() =>
-    getScrollStage() > 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 8 : 0)
+    window.scrollY > 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 8 : 0)
   const [introReady, setIntroReady] = useState(false)
   const [scrollStage, setScrollStage] = useState(getScrollStage)
   const [scrollProgress, setScrollProgress] = useState(getScrollProgress)
+  const [openingProgress, setOpeningProgress] = useState(() => Math.min(1, window.scrollY / openingScrollHeight()))
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 600px)').matches)
   const [mobileCard, setMobileCard] = useState(0)
   const [selectedCard, setSelectedCard] = useState<number | null>(() => {
@@ -34,6 +37,10 @@ function App() {
   })
   const isScrolled = scrollStage > 0
   const isContactStage = selectedCard === cards.length - 1
+  const isTechnologyStage = selectedCard === 3
+  const technologyLift = isTechnologyStage
+    ? 190 * Math.max(0, Math.min(1, (scrollProgress - .48) / .22, (1 - scrollProgress) / .1))
+    : 0
   useEffect(() => {
     if (introPhase !== 0 || introReady) return
     let cancelled = false
@@ -60,7 +67,7 @@ function App() {
   }, [introReady])
   const scrollToCard = (index: number) => {
     window.scrollTo({
-      top: (index + .5) * scrollStageHeight(),
+      top: openingScrollHeight() + (index + .5) * scrollStageHeight(),
       behavior: isMobile || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
@@ -81,7 +88,8 @@ function App() {
         const next = getScrollStage()
         setScrollStage(next)
         setScrollProgress(getScrollProgress())
-        if (next > 0) setIntroPhase(8)
+        setOpeningProgress(Math.min(1, window.scrollY / openingScrollHeight()))
+        if (next > 0 || (window.matchMedia('(max-width: 600px)').matches && window.scrollY > 0)) setIntroPhase(8)
         setSelectedCard(next === 0 ? null : next - 1)
       })
     }
@@ -106,7 +114,7 @@ function App() {
   if (isMobile) return <MobilePortfolio introPhase={introPhase} introReady={introReady} />
 
   return (
-    <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${selectedCard === 1 || selectedCard === 2 ? ' is-carousel-stage' : ''}${introPhase < 6 ? ' is-introducing' : ''}${introPhase < 4 ? ' is-header-introducing' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .28) / .12, isContactStage ? 1 : (.78 - scrollProgress) / .12)) } as CSSProperties}>
+    <main className={`portfolio-page${isScrolled ? ' is-scrolled' : ''}${selectedCard === 1 || selectedCard === 2 ? ' is-carousel-stage' : ''}${introPhase < 6 ? ' is-introducing' : ''}${introPhase < 4 ? ' is-header-introducing' : ''}`} aria-label="Anna Kocot portfolio" style={{ '--content-opacity': Math.max(0, Math.min(1, (scrollProgress - .28) / .12, isContactStage ? 1 : isTechnologyStage ? (1 - scrollProgress) / .1 : (.78 - scrollProgress) / .12)), '--opening-progress': openingProgress, '--technology-lift': `${technologyLift}px` } as CSSProperties}>
       <Home heading={selectedCard === null ? 'Pick a card' : ''} typing={introPhase >= 6 && !isScrolled && selectedCard === null} roleTyping={introPhase >= 4 && !isScrolled} />
       <div className={`intro-scene ${introPhase === 0 && !introReady ? 'intro-pending' : `intro-phase-${introPhase}`}`} aria-hidden="true">
         <div className="intro-deck">
@@ -115,11 +123,11 @@ function App() {
         </div>
       </div>
       <AboutMe visible={selectedCard === 0 && scrollProgress > .28 && scrollProgress < .78} />
-      <Projects visible={selectedCard === 1 && scrollProgress > .28 && scrollProgress < .78} />
+      <Projects visible={selectedCard === 1 && scrollProgress > .28 && scrollProgress < .78} cueReady={introPhase >= 8 && selectedCard === 1 && scrollProgress >= .42 && scrollProgress < .78} />
       <Experience visible={selectedCard === 2 && scrollProgress > .28 && scrollProgress < .78} />
-      <Technologies visible={selectedCard === 3 && scrollProgress > .28 && scrollProgress < .78} />
+      <Technologies visible={isTechnologyStage && scrollProgress > .28 && scrollProgress < 1} />
       <Contact visible={isContactStage && scrollProgress > .28} />
-      <Navbar selectedCard={selectedCard} scrollProgress={scrollProgress} isMobile={isMobile} isScrolled={isScrolled} mobileCard={mobileCard} onMobileCardChange={setMobileCard} onCardSelect={scrollToCard} />
+      <Navbar selectedCard={selectedCard} scrollProgress={scrollProgress} technologyLift={technologyLift} isMobile={isMobile} isScrolled={isScrolled} mobileCard={mobileCard} onMobileCardChange={setMobileCard} onCardSelect={scrollToCard} />
     </main>
   )
 }

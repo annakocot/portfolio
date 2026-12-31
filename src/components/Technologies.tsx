@@ -2,12 +2,12 @@ import { useEffect, useId, useRef, type CSSProperties, type RefObject } from 're
 import { technologies } from './technologyData'
 import { useTechnologyDisclosure } from './useTechnologyDisclosure'
 
-const listPosition = (index: number) => {
-  const verticalPosition = (index + .5) * 2 / technologies.length - 1
+const listPosition = (index: number, count: number) => {
+  const verticalPosition = (index + .5) * 2 / count - 1
   return {
-    '--arc-offset': `${Math.round(Math.sqrt(1 - verticalPosition ** 2) * 68)}px`,
+    '--arc-factor': (1 - Math.sqrt(1 - verticalPosition ** 2)) / 2,
     '--reveal-order': index,
-    '--hide-order': technologies.length - 1 - index,
+    '--hide-order': count - 1 - index,
   } as CSSProperties
 }
 const goldenAngle = Math.PI * (3 - Math.sqrt(5))
@@ -96,6 +96,9 @@ function CrystalStand() {
 export function Technologies({ visible }: { visible: boolean }) {
   const { ballRef, expanded, showList, closing, toggle } = useTechnologyDisclosure<HTMLButtonElement>()
   const listId = useId()
+  const splitIndex = Math.ceil(technologies.length / 2)
+  const leftTechnologies = technologies.slice(0, splitIndex)
+  const rightTechnologies = technologies.slice(splitIndex)
 
   return <section className={`technologies-section${visible || closing ? ' is-visible' : ''}${showList ? ' is-expanded' : ''}${closing ? ' is-closing' : ''}`} aria-label="Technologies" aria-hidden={!visible && !closing}>
     <div className="crystal-display">
@@ -105,9 +108,14 @@ export function Technologies({ visible }: { visible: boolean }) {
       </button>
       <CrystalStand />
     </div>
-    <ul className="technology-list" id={listId} hidden={!showList} aria-hidden={closing}>
-      {technologies.map((technology, index) => <li key={technology} style={listPosition(index)}>{technology}</li>)}
-    </ul>
+    <div className="technology-lists" id={listId} hidden={!showList} aria-hidden={closing}>
+      <ul className="technology-list technology-list-left" style={{ '--list-count': leftTechnologies.length } as CSSProperties}>
+        {leftTechnologies.map((technology, index) => <li key={technology} style={listPosition(index, leftTechnologies.length)}>{technology}</li>)}
+      </ul>
+      <ul className="technology-list technology-list-right" style={{ '--list-count': rightTechnologies.length } as CSSProperties}>
+        {rightTechnologies.map((technology, index) => <li key={technology} style={listPosition(index, rightTechnologies.length)}>{technology}</li>)}
+      </ul>
+    </div>
   </section>
 }
 

@@ -43,4 +43,6 @@
 .portfolio-page.is-scrolled .experience-section.is-visible,
 .portfolio-page.is-scrolled .technologies-section.is-visible,
 .portfolio-page.is-scrolled .simple-section.is-visible { opacity: var(--content-opacity); }
+.portfolio-page.is-scrolled .projects-section.is-visible,
+.portfolio-page.is-scrolled .experience-section.is-visible { opacity: max(.85, var(--content-opacity)); }
 

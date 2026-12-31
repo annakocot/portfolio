@@ -1,4 +1,4 @@
-.portfolio-page:not(.is-scrolled) .tarot-nav { bottom: 24px; width: 100vw; height: min(680px, 90svh); }
+.portfolio-page:not(.is-scrolled) .tarot-nav { bottom: calc(24px + var(--opening-progress, 0) * 176px); width: 100vw; height: min(680px, 90svh); }
 .portfolio-page:not(.is-scrolled) .tarot-card { width: min(452px, 60svh); }
 .portfolio-page:not(.is-scrolled) .tarot-card:nth-child(1) { transform: translateX(calc(-50% - 28vw)) translateY(36px) rotate(-26deg); }
 .portfolio-page:not(.is-scrolled) .tarot-card:nth-child(2) { transform: translateX(calc(-50% - 14vw)) translateY(18px) rotate(-13deg); }

@@ -1,1 +1,27 @@
-export const technologies = ['TypeScript', 'JavaScript', 'React', 'Angular', 'RxJS', 'HTML', 'CSS/SCSS', 'Nx', 'Flutter', 'REST APIs']
+export const technologies = [
+  'TypeScript',
+  'JavaScript',
+  'Angular',
+  'React',
+  'RxJS',
+  'NgRx',
+  'Redux',
+  'Flutter',
+  'Dart',
+  'HTML',
+  'CSS/SCSS',
+  'Node.js',
+  'REST APIs',
+  'Firebase',
+  'Strapi',
+  'Rust',
+  'WebAssembly',
+  'Nx',
+  'Microfrontends',
+  'Docker',
+  'Git',
+  'Jasmine',
+  'Karma',
+  'Stripe',
+  'WCAG'
+];

@@ -1,21 +1,26 @@
 import { CardCarousel } from './CardCarousel'
+import { MobileCardRail } from './MobileCardRail'
 
 const experience = [
   {
     heading: 'Co-founder & Frontend Developer — Moranapps',
     dates: '2024 – 2026',
     description: [
-      'Owned end-to-end software delivery, translating ambiguous client requirements into product specifications, UI/UX designs, and iterative production releases.',
+      'Building digital products from concept to production, taking ownership of technical decisions, architecture, development, and deployment. Working across web and mobile applications has taught me to look beyond code and understand the product as a whole.',
     ],
   },
   {
     heading: 'Frontend Software Engineer — SoftServe',
     dates: '2021 – 2023',
     description: [
-      'Developed and maintained modular enterprise frontends using Angular, TypeScript, RxJS, Nx, and microfrontend architecture.',
-      'Migrated two legacy systems to modern frontend architectures while preserving business logic and service integrations.',
-      'Ensured software quality through unit testing, SonarQube, peer code reviews, and cross-functional collaboration.',
-      'Promoted from intern to Mid Frontend Developer in under 12 months.',
+      'My journey from intern to mid-level engineer in less than a year. I worked in international, cross-functional teams on large-scale enterprise applications in US healthcare and banking, gaining experience in scalable architecture, code quality, and collaborative software development.',
+    ],
+  },
+  {
+    heading: 'Board Member & Volunteer Coordinator - Koty na zakręcie',
+    dates: '2026',
+    description: [
+      'An opportunity to put my problem-solving skills to work outside of tech. I coordinated volunteers, supported fundraising and educational initiatives, and developed a custom management system to improve the foundation\'s daily operations.',
     ],
   },
   {
@@ -51,14 +56,13 @@ export function Experience({ visible }: { visible: boolean }) {
   )
 }
 
-export function MobileExperience() {
-  return (
-    <span className="mobile-experience-content">
-      {experience.map((item) => (
-        <span className="mobile-experience-card" key={item.heading}>
-          <ExperienceCard item={item} />
-        </span>
-      ))}
-    </span>
-  )
+export function MobileExperience({ swipeable = false }: { swipeable?: boolean }) {
+  if (swipeable) return <MobileCardRail label="Experience" trackClassName="mobile-experience-content" infinite items={experience.map((item) => ({
+      key: item.heading,
+      content: <span className="mobile-experience-card"><ExperienceCard item={item} /></span>,
+    }))} />
+
+  return <span className="mobile-experience-content">
+    {experience.map((item) => <span className="mobile-experience-card" key={item.heading}><ExperienceCard item={item} /></span>)}
+  </span>
 }
